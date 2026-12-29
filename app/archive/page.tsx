@@ -49,7 +49,7 @@ export default function Archive() {
         {allProjects.map((project) => (
           <li
             key={project.title}
-            className="group grid gap-x-gap gap-y-1 border-b-2 border-line py-6 lg:grid-cols-[5rem_minmax(0,1fr)_1.35fr_12rem] lg:items-baseline"
+            className="glow group grid gap-x-gap gap-y-1 border-b-2 border-line py-6 lg:grid-cols-[5rem_minmax(0,1fr)_1.35fr_12rem] lg:items-baseline"
           >
             <p className="w-fit rounded-full bg-butter px-3 py-1 text-sm font-semibold leading-tight text-ink transition-colors duration-200 group-hover:bg-coral">
               {project.year}

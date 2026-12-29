@@ -7,13 +7,15 @@ const letters =
 const dot =
   'M579.3 -53.4Q574.18 -53.4  571.13 -56.02Q568.07 -58.63  568.07 -63.1Q568.07 -67.35  571.13 -69.97Q574.18 -72.47  579.3 -72.47Q584.53 -72.47  587.58 -69.97Q590.64 -67.35  590.64 -63.1Q590.64 -58.63  587.58 -56.02Q584.53 -53.4  579.3 -53.4';
 
-/** Decorative: the link around it carries the accessible name. Animated in globals.css. */
+const accent = 'fill-coral transition-colors duration-200 group-hover:fill-sky-vivid';
+
+/** Decorative: the link (`.group`) around it carries the accessible name. Animated in globals.css. */
 export default function Signature({ className = '' }: { className?: string }) {
   return (
     <svg viewBox="-19 -77 792 115" aria-hidden="true" className={`signature ${className}`}>
-      <path className="signature-ribbon fill-coral" d={ribbon} />
+      <path className={`signature-ribbon ${accent}`} d={ribbon} />
       <path className="fill-ink forced-colors:fill-[CanvasText]" d={letters} />
-      <path className="signature-dot fill-coral" d={dot} />
+      <path className={`signature-dot ${accent}`} d={dot} />
     </svg>
   );
 }

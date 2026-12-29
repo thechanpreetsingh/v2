@@ -38,7 +38,7 @@ export default function Hero() {
           </div>
         </div>
 
-        <div className="group relative mx-auto mt-6 w-4/5 max-w-[27rem] md:mt-0 md:w-full">
+        <div className="glow group relative mx-auto mt-6 w-4/5 max-w-[27rem] md:mt-0 md:w-full">
           <div className="blob absolute -right-[7%] -top-[5%] h-1/2 w-1/2 bg-coral transition-transform duration-500 ease-out motion-safe:group-hover:-translate-y-[6%] motion-safe:group-hover:translate-x-[8%]" />
           <div className="blob absolute -bottom-[6%] -left-[6%] h-3/5 w-3/5 bg-mint transition-[transform,background-color] duration-500 ease-out group-hover:bg-mint-vivid motion-safe:group-hover:-translate-x-[6%] motion-safe:group-hover:translate-y-[6%]" />
           <div className="blob blob-slow absolute inset-0 -rotate-6 scale-[1.05] bg-sun" />

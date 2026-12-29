@@ -68,6 +68,7 @@
     transition: background-size 0.2s ease-out;
     -webkit-box-decoration-break: clone;
     box-decoration-break: clone;
+    @apply hover:bg-[length:100%_100%];
   }
 
   .tile {
@@ -82,29 +83,11 @@
   .sweep {
     background: linear-gradient(theme('colors.sun') 0 0) 0 86% / 0 0.4em no-repeat;
     transition: background-size 0.3s ease-out;
+    @apply group-hover:bg-[length:100%_0.4em];
   }
 
+  /* Mice only: moving a card that lights up by its position would make it flicker. */
   @media (hover: hover) and (pointer: fine) {
-    .signature path {
-      transition: fill 0.25s;
-    }
-
-    a:hover > .signature .signature-ribbon {
-      fill: theme('colors.sky-vivid');
-    }
-
-    a:hover > .signature .signature-dot {
-      fill: theme('colors.sky-vivid');
-    }
-
-    .link:hover {
-      background-size: 100% 100%;
-    }
-
-    .group:hover .sweep {
-      background-size: 100% 0.4em;
-    }
-
     /* `translate`, because the reveal animation already owns `transform`. */
     .tile:hover {
       translate: 0 -0.375rem;
