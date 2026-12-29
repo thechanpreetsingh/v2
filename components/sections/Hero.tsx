@@ -1,102 +1,57 @@
-'use client'
-
-import { useState, useEffect } from 'react'
-import { motion } from 'framer-motion'
-
-const navDelay = 1000 // Same as old version - hero content shows after 1 second
+import Image from 'next/image';
+import { siteConfig } from '@/lib/config';
 
 export default function Hero() {
-  const [isMounted, setIsMounted] = useState(false)
-
-  useEffect(() => {
-    const timeout = setTimeout(() => setIsMounted(true), navDelay)
-    return () => clearTimeout(timeout)
-  }, [])
-
-  const items = [
-    <h1 key="hi" className="mb-7 ml-1 text-green font-mono text-sm md:text-base lg:text-lg font-normal">
-      Hi, I'm
-    </h1>,
-    <h2 key="name" className="big-heading text-5xl md:text-6xl lg:text-7xl font-semibold text-lightest-slate">
-      Chanpreet Singh.
-    </h2>,
-    <h3 key="tagline" className="big-heading mt-2.5 text-5xl md:text-6xl lg:text-7xl font-semibold text-slate leading-[0.9]">
-      Crafting modern web magic.
-    </h3>,
-    <p key="desc" className="mt-5 max-w-[540px] text-lg md:text-xl leading-relaxed">
-      I'm a passionate <strong>full stack developer</strong> and <strong>software engineer</strong> based in India, 
-      specializing in <strong>React</strong>, <strong>Next.js</strong>, <strong>TypeScript</strong>, <strong>Node.js</strong>, 
-      and <strong>Angular</strong>. I create exceptional digital experiences and scalable web applications for clients worldwide. 
-      Currently, I'm a senior engineer at{' '}
-      <a 
-        href="https://www.oncehub.com/" 
-        target="_blank" 
-        rel="noopener noreferrer"
-        className="inline-link"
-        title="OnceHub - Chanpreet Singh's Current Employer"
-      >
-        OnceHub
-      </a>, where I build innovative scheduling solutions and accessible SaaS products.
-    </p>,
-    <a 
-      key="cta"
-      href="https://go.oncehub.com/chanpreetsingh" 
-      className="btn big-button mt-12 inline-block"
-      target="_blank" 
-      rel="noreferrer"
-    >
-      Schedule virtual meeting
-    </a>
-  ]
-
-  const containerVariants = {
-    hidden: { opacity: 1 },
-    show: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.1,
-        delayChildren: 0.1, // Start first item at 100ms like the old version
-      }
-    }
-  }
-
-  const itemVariants = {
-    hidden: { opacity: 0, y: 20 },
-    show: { 
-      opacity: 1, 
-      y: 0,
-      transition: {
-        duration: 0.3,
-        ease: [0.645, 0.045, 0.355, 1] // Original easing from old version
-      }
-    }
-  }
-
   return (
-    <section className="flex flex-col items-start justify-center min-h-screen py-0 px-0 section">
-      {isMounted ? (
-        <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          animate="show"
-          className="w-full"
-        >
-          {items.map((item, i) => (
-            <motion.div
-              key={i}
-              variants={itemVariants}
+    <section className="overflow-x-clip rounded-b-card bg-cream pb-section pt-[clamp(0.25rem,12vh_-_4.5rem,3.5rem)]">
+      <div className="shell grid items-center gap-gap md:grid-cols-[1.35fr_1fr]">
+        <div className="min-w-0 md:min-w-min">
+          <h1 className="text-hero">
+            Hey, I’m <span className="min-[360px]:whitespace-nowrap">Chanpreet Singh.</span>{' '}
+            I&nbsp;build web apps, <span className="marker">front to back</span>.
+          </h1>
+          <p className="mt-7 max-w-[34em] text-lg">
+            I'm a full stack developer and software engineer in India, working with React, Next.js,
+            TypeScript, Node.js and Angular. Right now I'm a senior engineer at{' '}
+            <a
+              href="https://www.oncehub.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="link"
             >
-              {item}
-            </motion.div>
-          ))}
-        </motion.div>
-      ) : (
-        <div className="w-full opacity-0">
-          {items.map((item, i) => (
-            <div key={i}>{item}</div>
-          ))}
+              OnceHub
+            </a>
+            , building scheduling products.
+          </p>
+          <div className="mt-7 flex flex-wrap gap-3">
+            <a
+              href={siteConfig.bookingUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn-brand"
+            >
+              Book a call
+            </a>
+            <a href="#projects" className="btn btn-white">
+              See my work
+            </a>
+          </div>
         </div>
-      )}
+
+        <div className="group relative mx-auto mt-6 w-4/5 max-w-[27rem] md:mt-0 md:w-full">
+          <div className="blob absolute -right-[7%] -top-[5%] h-1/2 w-1/2 bg-coral transition-transform duration-500 ease-out motion-safe:group-hover:-translate-y-[6%] motion-safe:group-hover:translate-x-[8%]" />
+          <div className="blob absolute -bottom-[6%] -left-[6%] h-3/5 w-3/5 bg-mint transition-[transform,background-color] duration-500 ease-out group-hover:bg-mint-vivid motion-safe:group-hover:-translate-x-[6%] motion-safe:group-hover:translate-y-[6%]" />
+          <div className="blob blob-slow absolute inset-0 -rotate-6 scale-[1.05] bg-sun" />
+          <Image
+            src="/images/chanpreet-singh.jpg"
+            alt="Chanpreet Singh, full stack developer"
+            width={853}
+            height={815}
+            priority
+            className="blob relative aspect-[9/10] w-full object-cover object-[92%_50%]"
+          />
+        </div>
+      </div>
     </section>
-  )
+  );
 }

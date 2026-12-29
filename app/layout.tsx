@@ -1,39 +1,45 @@
-import type { Metadata } from 'next'
+import type { Metadata, Viewport } from 'next'
+import { Figtree } from 'next/font/google'
+import localFont from 'next/font/local'
 import { siteConfig } from '@/lib/config'
 import Script from 'next/script'
+import Nav from '@/components/Nav'
+import Footer from '@/components/Footer'
+import VersionSwitch from '@/components/VersionSwitch'
 import './globals.css'
+
+// Fraunces (SIL Open Font License), fixed at its soft bold cut so it stays small.
+const display = localFont({
+  src: './fonts/fraunces-soft-bold.woff2',
+  weight: '400 900',
+  variable: '--font-display',
+  adjustFontFallback: 'Times New Roman',
+})
+const sans = Figtree({ subsets: ['latin'], variable: '--font-sans' })
+
+export const viewport: Viewport = { themeColor: '#FBF6EF' }
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
     default: siteConfig.title,
-    template: `%s | ${siteConfig.name} - Full Stack Developer`,
+    template: `%s | ${siteConfig.name}`,
   },
   description: siteConfig.description,
-  keywords: siteConfig.keywords,
-  authors: [
-    {
-      name: siteConfig.author,
-      url: siteConfig.url,
-    },
-  ],
-  creator: siteConfig.author,
-  publisher: siteConfig.author,
-  category: 'Technology',
-  classification: 'Software Development Portfolio',
+  authors: [{ name: siteConfig.name, url: siteConfig.url }],
   openGraph: {
     type: 'website',
-    locale: siteConfig.ogLanguage,
+    locale: 'en_US',
     url: siteConfig.url,
     title: siteConfig.title,
     description: siteConfig.description,
-    siteName: `${siteConfig.name} - Portfolio`,
+    siteName: siteConfig.name,
     images: [
       {
         url: siteConfig.ogImage,
         width: 1200,
         height: 630,
-        alt: `${siteConfig.name} - Full Stack Developer & Software Engineer Portfolio`,
+        alt: `${siteConfig.name}, full stack developer`,
         type: 'image/png',
       },
     ],
@@ -46,35 +52,17 @@ export const metadata: Metadata = {
     creator: siteConfig.twitterUsername,
     site: siteConfig.twitterUsername,
   },
-  robots: {
-    index: true,
-    follow: true,
-    nocache: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      noimageindex: false,
-      'max-video-preview': -1,
-      'max-image-preview': 'large',
-      'max-snippet': -1,
-    },
-  },
+  robots: { index: true, follow: true, 'max-image-preview': 'large', 'max-snippet': -1 },
   icons: {
     icon: [
-      { url: '/favicon.ico' },
-      { url: '/favicon-16x16.png', sizes: '16x16', type: 'image/png' },
-      { url: '/favicon-32x32.png', sizes: '32x32', type: 'image/png' },
+      { url: '/icon.svg', type: 'image/svg+xml' },
+      { url: '/icon-192.png', sizes: '192x192', type: 'image/png' },
     ],
-    shortcut: '/favicon.ico',
-    apple: '/apple-touch-icon.png',
+    apple: '/icon-180.png',
   },
   manifest: '/site.webmanifest',
   alternates: {
-    canonical: siteConfig.url,
-  },
-  other: {
-    'google-site-verification': 'your-google-verification-code-here',
-    'msvalidate.01': 'your-bing-verification-code-here',
+    canonical: '/',
   },
 }
 
@@ -84,132 +72,22 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="en" className="scroll-smooth">
+    <html lang="en" className={`${display.variable} ${sans.variable}`}>
       <head>
-        {/* JSON-LD Structured Data */}
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              '@context': 'https://schema.org',
-              '@type': 'Person',
-              '@id': `${siteConfig.url}#person`,
-              name: siteConfig.name,
-              alternateName: ['CP Singh', 'TheChanpreetSingh', 'Chanpreet'],
-              url: siteConfig.url,
-              image: {
-                '@type': 'ImageObject',
-                url: `${siteConfig.url}/images/me.jpg`,
-                width: 400,
-                height: 400,
-                caption: `${siteConfig.name} - Full Stack Developer`
-              },
-              sameAs: siteConfig.socialMedia.map(social => social.url),
-              jobTitle: siteConfig.seo.jobTitle,
-              description: siteConfig.description,
-              email: siteConfig.email,
-              telephone: '+91-XXXXXXXXXX', // Add your phone if you want
-              address: {
-                '@type': 'Place',
-                addressCountry: 'IN',
-                addressRegion: 'India'
-              },
-              nationality: 'Indian',
-              worksFor: {
-                '@type': 'Organization',
-                name: siteConfig.seo.company,
-                url: 'https://www.oncehub.com/'
-              },
-              alumniOf: {
-                '@type': 'EducationalOrganization',
-                name: 'Your University/College' // Update with actual education
-              },
-              knowsAbout: siteConfig.seo.specialties,
-              hasOccupation: {
-                '@type': 'Occupation',
-                name: 'Full Stack Developer',
-                occupationLocation: {
-                  '@type': 'Country',
-                  name: 'India'
-                },
-                estimatedSalary: {
-                  '@type': 'MonetaryAmountDistribution',
-                  name: 'Competitive',
-                  currency: 'INR'
-                }
-              },
-              award: siteConfig.seo.achievements,
-              seeks: 'Full Stack Development Opportunities'
-            }),
-          }}
-        />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              '@context': 'https://schema.org',
-              '@type': 'WebSite',
-              '@id': `${siteConfig.url}#website`,
-              name: `${siteConfig.name} - Portfolio`,
-              alternateName: ['Chanpreet Singh Portfolio', 'CP Singh Portfolio', 'TheChanpreetSingh'],
-              url: siteConfig.url,
-              description: siteConfig.description,
-              inLanguage: siteConfig.siteLanguage,
-              isPartOf: {
-                '@type': 'WebSite',
-                url: siteConfig.url
-              },
-              about: {
-                '@type': 'Person',
-                '@id': `${siteConfig.url}#person`
-              },
-              publisher: {
-                '@type': 'Person',
-                '@id': `${siteConfig.url}#person`
-              },
-              copyrightHolder: {
-                '@type': 'Person', 
-                '@id': `${siteConfig.url}#person`
-              },
-              copyrightYear: new Date().getFullYear(),
-              potentialAction: {
-                '@type': 'SearchAction',
-                target: `${siteConfig.url}/?search={search_term_string}`,
-                'query-input': 'required name=search_term_string'
-              }
-            }),
-          }}
-        />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              '@context': 'https://schema.org',
-              '@type': 'ProfessionalService',
-              name: `${siteConfig.name} - Full Stack Development Services`,
-              description: 'Professional web development services specializing in React, Next.js, TypeScript, and Node.js',
-              provider: {
-                '@type': 'Person',
-                '@id': `${siteConfig.url}#person`
-              },
-              areaServed: ['India', 'Global'],
-              serviceType: 'Web Development',
-              offers: {
-                '@type': 'Offer',
-                description: 'Full Stack Development, Frontend Development, Backend Development, UI/UX Implementation'
-              }
-            }),
-          }}
-        />
+        {/* Lets the version switch slide between v3 and v2. Inline, as the browser checks it before the stylesheet arrives. */}
+        <style>{'@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}'}</style>
       </head>
-      <body className="bg-navy text-slate font-sans antialiased">
-        <a href="#content" className="skip-to-content">
-          Skip to Content
+      <body>
+        <a href="#content" className="skip-link print:hidden">
+          Skip to content
         </a>
-        <div id="root">
+        <Nav />
+        <main id="content" tabIndex={-1} className="outline-0">
           {children}
-        </div>
-        
+        </main>
+        <Footer />
+        <VersionSwitch />
+
         {/* Google Analytics - Only load in production */}
         {process.env.NODE_ENV === 'production' && (
           <>

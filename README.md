@@ -1,5 +1,5 @@
 <div align="center">
-  <img alt="Logo" src="https://raw.githubusercontent.com/chanpreetsinghio/v2/main/public/images/logo.png" width="100" />
+  <img alt="Logo" src="public/icon.svg" width="100" />
 </div>
 <h1 align="center">
   chanpreetsingh.com
@@ -14,7 +14,7 @@
   </a>
 </p>
 
-![demo](https://raw.githubusercontent.com/chanpreetsinghio/v2/main/public/images/demo.png)
+![Chanpreet Singh, I build web apps, front to back](public/og-card.png)
 
 ## ✨ Major Update (Jan 2025) - Next.js Migration 🚀
 
@@ -215,8 +215,9 @@ netlify deploy --prod
 
 - **[Tailwind CSS 3.4.15](https://tailwindcss.com/)** - Utility-first CSS framework
 - **[Framer Motion 11.11.11](https://www.framer.com/motion/)** - Animation library
-- **Custom Theme** - Navy (#0a192f) & Green (#64ffda) color palette
-- **Responsive Design** - Mobile-first with 7 breakpoints
+- **Custom Theme** - Warm cream (#FBF6EF) with coral, yellow and sky accents, and fluid `clamp()` type and spacing
+- **Fonts** - Fraunces (soft bold cut, in `app/fonts`) and Figtree, self-hosted through `next/font`
+- **Responsive Design** - Mobile-first
 
 ### Development Tools
 
@@ -287,7 +288,7 @@ v2/
 ├── public/
 │   ├── images/                 # Static images
 │   ├── fonts/                  # Custom fonts (Calibre, SF Mono)
-│   └── og.png                  # Open Graph image
+│   └── og-card.png                  # Open Graph image
 ├── src_backup/                 # Original Gatsby components (backup)
 ├── content_backup/             # Original markdown content (backup)
 ├── next.config.js              # Next.js configuration
@@ -304,11 +305,10 @@ v2/
 
 ```javascript
 colors: {
-  navy: '#0a192f',
-  'light-navy': '#112240',
-  siteUrl: 'https://chanpreetsingh.com',
-  description: '...',
-  keywords: 'Chanpreet Singh, Software Developer, ...',
+  ink: '#1F1A2B',
+  cream: '#FBF6EF',
+  coral: '#FF9A6E',
+  // ...
 }
 ```
 
@@ -381,18 +381,28 @@ npm run clean
 npm start
 ```
 
+## 🔀 Versions
+
+This is v3. The previous design (v2) stays online at `/v2/`, and the switch at the bottom of the page moves between them.
+
+`public/v2` is a frozen build of commit `5af2ff3` with `scripts/v2.patch` applied, marked `noindex` so it doesn't compete with this version in search. It shares `public/images` and `public/fonts`, so keep those files. To rebuild it, check out that commit elsewhere, apply the patch, run the build, and copy `index.*`, `archive` and `_next` from `out` into `public/v2`.
+
 ## 🎨 Color Reference
 
-| Color          | Hex                                                                |
-| -------------- | ------------------------------------------------------------------ |
-| Navy           | ![#0a192f](https://via.placeholder.com/10/0a192f?text=+) `#0a192f` |
-| Light Navy     | ![#112240](https://via.placeholder.com/10/0a192f?text=+) `#112240` |
-| Lightest Navy  | ![#233554](https://via.placeholder.com/10/303C55?text=+) `#233554` |
-| Slate          | ![#8892b0](https://via.placeholder.com/10/8892b0?text=+) `#8892b0` |
-| Light Slate    | ![#a8b2d1](https://via.placeholder.com/10/a8b2d1?text=+) `#a8b2d1` |
-| Lightest Slate | ![#ccd6f6](https://via.placeholder.com/10/ccd6f6?text=+) `#ccd6f6` |
-| White          | ![#e6f1ff](https://via.placeholder.com/10/e6f1ff?text=+) `#e6f1ff` |
-| Green          | ![#64ffda](https://via.placeholder.com/10/64ffda?text=+) `#64ffda` |
+| Name      | Used for                            | Hex       |
+| --------- | ----------------------------------- | --------- |
+| ink       | Headings, links                     | `#1F1A2B` |
+| soft      | Body text                           | `#575064` |
+| line      | Dividers                            | `#ECE3D8` |
+| cream     | Header and hero panel               | `#FBF6EF` |
+| sun       | Menu button, portrait, button hover | `#FFD56B` |
+| coral     | Main buttons, logo ribbon, contact  | `#FF9A6E` |
+| sky       | Chips, project card                 | `#CDEBFA` |
+| butter    | Experience section, chips           | `#FFE9AE` |
+| blush     | Project card, chips                 | `#FFD3C0` |
+| mint      | Project card, chips, shapes         | `#C6F0D8` |
+| lilac     | Smaller projects, chips             | `#E2D9FF` |
+| `*-vivid` | Hover colours, brush underlines     | in config |
 
 ## 📄 License
 
