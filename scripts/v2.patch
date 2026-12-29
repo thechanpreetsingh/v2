@@ -1,0 +1,286 @@
+diff --git a/app/globals.css b/app/globals.css
+index 214f648..5ba938a 100644
+--- a/app/globals.css
++++ b/app/globals.css
+@@ -303,3 +303,8 @@
+     }
+   }
+ }
++
++/* Slides the knob across when switching to or from the current site. */
++.version-knob {
++  view-transition-name: version-knob;
++}
+diff --git a/app/layout.tsx b/app/layout.tsx
+index fe30c3d..1422e88 100644
+--- a/app/layout.tsx
++++ b/app/layout.tsx
+@@ -1,6 +1,7 @@
+ import type { Metadata } from 'next'
+ import { siteConfig } from '@/lib/config'
+ import Script from 'next/script'
++import VersionSwitch from '@/components/VersionSwitch'
+ import './globals.css'
+ 
+ export const metadata: Metadata = {
+@@ -46,19 +47,8 @@ export const metadata: Metadata = {
+     creator: siteConfig.twitterUsername,
+     site: siteConfig.twitterUsername,
+   },
+-  robots: {
+-    index: true,
+-    follow: true,
+-    nocache: true,
+-    googleBot: {
+-      index: true,
+-      follow: true,
+-      noimageindex: false,
+-      'max-video-preview': -1,
+-      'max-image-preview': 'large',
+-      'max-snippet': -1,
+-    },
+-  },
++  // The current site lives at the root; keep this copy out of search results.
++  robots: { index: false, follow: true },
+   icons: {
+     icon: [
+       { url: '/favicon.ico' },
+@@ -69,13 +59,6 @@ export const metadata: Metadata = {
+     apple: '/apple-touch-icon.png',
+   },
+   manifest: '/site.webmanifest',
+-  alternates: {
+-    canonical: siteConfig.url,
+-  },
+-  other: {
+-    'google-site-verification': 'your-google-verification-code-here',
+-    'msvalidate.01': 'your-bing-verification-code-here',
+-  },
+ }
+ 
+ export default function RootLayout({
+@@ -86,121 +69,8 @@ export default function RootLayout({
+   return (
+     <html lang="en" className="scroll-smooth">
+       <head>
+-        {/* JSON-LD Structured Data */}
+-        <script
+-          type="application/ld+json"
+-          dangerouslySetInnerHTML={{
+-            __html: JSON.stringify({
+-              '@context': 'https://schema.org',
+-              '@type': 'Person',
+-              '@id': `${siteConfig.url}#person`,
+-              name: siteConfig.name,
+-              alternateName: ['CP Singh', 'TheChanpreetSingh', 'Chanpreet'],
+-              url: siteConfig.url,
+-              image: {
+-                '@type': 'ImageObject',
+-                url: `${siteConfig.url}/images/me.jpg`,
+-                width: 400,
+-                height: 400,
+-                caption: `${siteConfig.name} - Full Stack Developer`
+-              },
+-              sameAs: siteConfig.socialMedia.map(social => social.url),
+-              jobTitle: siteConfig.seo.jobTitle,
+-              description: siteConfig.description,
+-              email: siteConfig.email,
+-              telephone: '+91-XXXXXXXXXX', // Add your phone if you want
+-              address: {
+-                '@type': 'Place',
+-                addressCountry: 'IN',
+-                addressRegion: 'India'
+-              },
+-              nationality: 'Indian',
+-              worksFor: {
+-                '@type': 'Organization',
+-                name: siteConfig.seo.company,
+-                url: 'https://www.oncehub.com/'
+-              },
+-              alumniOf: {
+-                '@type': 'EducationalOrganization',
+-                name: 'Your University/College' // Update with actual education
+-              },
+-              knowsAbout: siteConfig.seo.specialties,
+-              hasOccupation: {
+-                '@type': 'Occupation',
+-                name: 'Full Stack Developer',
+-                occupationLocation: {
+-                  '@type': 'Country',
+-                  name: 'India'
+-                },
+-                estimatedSalary: {
+-                  '@type': 'MonetaryAmountDistribution',
+-                  name: 'Competitive',
+-                  currency: 'INR'
+-                }
+-              },
+-              award: siteConfig.seo.achievements,
+-              seeks: 'Full Stack Development Opportunities'
+-            }),
+-          }}
+-        />
+-        <script
+-          type="application/ld+json"
+-          dangerouslySetInnerHTML={{
+-            __html: JSON.stringify({
+-              '@context': 'https://schema.org',
+-              '@type': 'WebSite',
+-              '@id': `${siteConfig.url}#website`,
+-              name: `${siteConfig.name} - Portfolio`,
+-              alternateName: ['Chanpreet Singh Portfolio', 'CP Singh Portfolio', 'TheChanpreetSingh'],
+-              url: siteConfig.url,
+-              description: siteConfig.description,
+-              inLanguage: siteConfig.siteLanguage,
+-              isPartOf: {
+-                '@type': 'WebSite',
+-                url: siteConfig.url
+-              },
+-              about: {
+-                '@type': 'Person',
+-                '@id': `${siteConfig.url}#person`
+-              },
+-              publisher: {
+-                '@type': 'Person',
+-                '@id': `${siteConfig.url}#person`
+-              },
+-              copyrightHolder: {
+-                '@type': 'Person', 
+-                '@id': `${siteConfig.url}#person`
+-              },
+-              copyrightYear: new Date().getFullYear(),
+-              potentialAction: {
+-                '@type': 'SearchAction',
+-                target: `${siteConfig.url}/?search={search_term_string}`,
+-                'query-input': 'required name=search_term_string'
+-              }
+-            }),
+-          }}
+-        />
+-        <script
+-          type="application/ld+json"
+-          dangerouslySetInnerHTML={{
+-            __html: JSON.stringify({
+-              '@context': 'https://schema.org',
+-              '@type': 'ProfessionalService',
+-              name: `${siteConfig.name} - Full Stack Development Services`,
+-              description: 'Professional web development services specializing in React, Next.js, TypeScript, and Node.js',
+-              provider: {
+-                '@type': 'Person',
+-                '@id': `${siteConfig.url}#person`
+-              },
+-              areaServed: ['India', 'Global'],
+-              serviceType: 'Web Development',
+-              offers: {
+-                '@type': 'Offer',
+-                description: 'Full Stack Development, Frontend Development, Backend Development, UI/UX Implementation'
+-              }
+-            }),
+-          }}
+-        />
++        {/* Lets the version switch slide between v3 and v2. Inline, as the browser checks it before the stylesheet arrives. */}
++        <style>{'@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}'}</style>
+       </head>
+       <body className="bg-navy text-slate font-sans antialiased">
+         <a href="#content" className="skip-to-content">
+@@ -209,6 +79,7 @@ export default function RootLayout({
+         <div id="root">
+           {children}
+         </div>
++        <VersionSwitch />
+         
+         {/* Google Analytics - Only load in production */}
+         {process.env.NODE_ENV === 'production' && (
+diff --git a/components/VersionSwitch.tsx b/components/VersionSwitch.tsx
+new file mode 100644
+index 0000000..9b84132
+--- /dev/null
++++ b/components/VersionSwitch.tsx
+@@ -0,0 +1,21 @@
++/** Leads back to the current site. A plain link, because that site is a separate build. */
++export default function VersionSwitch() {
++  return (
++    <nav
++      aria-label="Site version"
++      className="fixed bottom-4 left-1/2 z-[100] flex -translate-x-1/2 rounded-full border border-lightest-navy bg-light-navy p-1 text-base font-medium leading-normal shadow-lg print:hidden"
++    >
++      {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- Link would add /v2 */}
++      <a
++        href="/"
++        aria-label="v3, the current version of this site"
++        className="rounded-full px-4 py-1 text-lightest-slate transition-colors hover:text-green"
++      >
++        v3
++      </a>
++      <span aria-current="true" className="version-knob rounded-full bg-green px-4 py-1 text-navy">
++        v2
++      </span>
++    </nav>
++  )
++}
+diff --git a/components/sections/About.tsx b/components/sections/About.tsx
+index 7c80c3c..b5e8b5b 100644
+--- a/components/sections/About.tsx
++++ b/components/sections/About.tsx
+@@ -77,7 +77,7 @@ export default function About() {
+           <div className="group relative block w-full rounded bg-green shadow-lg hover:bg-transparent transition-all duration-250">
+             <div className="relative rounded overflow-hidden">
+               <Image
+-                src="/images/me.jpg"
++                src="/images/chanpreet-singh.jpg"
+                 alt="Chanpreet Singh"
+                 width={300}
+                 height={300}
+diff --git a/components/sections/Projects.tsx b/components/sections/Projects.tsx
+index 41879fc..0531e71 100644
+--- a/components/sections/Projects.tsx
++++ b/components/sections/Projects.tsx
+@@ -19,7 +19,7 @@ export default function Projects() {
+       </h2>
+ 
+       <a
+-        href="/archive"
++        href="/v2/archive/"
+         className="inline-link font-mono text-sm mb-12"
+       >
+         view the archive
+diff --git a/lib/config.ts b/lib/config.ts
+index 6f1455a..e1533f9 100644
+--- a/lib/config.ts
++++ b/lib/config.ts
+@@ -61,19 +61,19 @@ export const siteConfig = {
+   navLinks: [
+     {
+       name: 'About',
+-      url: '/#about',
++      url: '/v2/#about',
+     },
+     {
+       name: 'Experience',
+-      url: '/#jobs',
++      url: '/v2/#jobs',
+     },
+     {
+       name: 'Work',
+-      url: '/#projects',
++      url: '/v2/#projects',
+     },
+     {
+       name: 'Contact',
+-      url: '/#contact',
++      url: '/v2/#contact',
+     },
+   ],
+ 
+diff --git a/next.config.js b/next.config.js
+index 7bfe457..0e0129c 100644
+--- a/next.config.js
++++ b/next.config.js
+@@ -1,6 +1,7 @@
+ /** @type {import('next').NextConfig} */
+ const nextConfig = {
+   output: 'export',
++  basePath: '/v2',
+   images: {
+     unoptimized: true, // Required for static export
+   },

@@ -1,5 +1,14 @@
+// Scales a rem size linearly between a 360px and a 1240px wide viewport.
+const fluid = (min, max) => {
+  const slope = ((max - min) * 16) / (1240 - 360);
+  const base = min - slope * (360 / 16);
+  return `clamp(${min}rem, ${base.toFixed(4)}rem + ${(slope * 100).toFixed(4)}vw, ${max}rem)`;
+};
+
 /** @type {import('tailwindcss').Config} */
 module.exports = {
+  // Touch screens have no hover, so a tap must not leave things coloured in.
+  future: { hoverOnlyWhenSupported: true },
   content: [
     './app/**/*.{js,ts,jsx,tsx,mdx}',
     './components/**/*.{js,ts,jsx,tsx,mdx}',
@@ -7,70 +16,46 @@ module.exports = {
   ],
   theme: {
     extend: {
+      // The whole palette. Change a value here and the site follows.
       colors: {
-        // Brand colors from your current theme
-        navy: '#0a192f',
-        'dark-navy': '#020c1b',
-        'light-navy': '#112240',
-        'lightest-navy': '#233554',
-        'navy-shadow': 'rgba(2,12,27,0.7)',
-        'dark-slate': '#495670',
-        slate: '#8892b0',
-        'light-slate': '#a8b2d1',
-        'lightest-slate': '#ccd6f6',
-        white: '#e6f1ff',
-        green: '#FCF532',
-        'green-tint': 'rgba(252,245,50,0.1)',
+        ink: '#1F1A2B',
+        soft: '#575064',
+        line: '#ECE3D8',
+        cream: '#FBF6EF',
+        sun: '#FFD56B',
+        coral: '#FF9A6E',
+        sky: '#CDEBFA',
+        butter: '#FFE9AE',
+        blush: '#FFD3C0',
+        mint: '#C6F0D8',
+        lilac: '#E2D9FF',
+        // Hover versions. Butter and blush brighten to sun and coral.
+        'sky-vivid': '#74C8F0',
+        'mint-vivid': '#6FD8A2',
+        'lilac-vivid': '#BFA8FF',
       },
       fontFamily: {
-        sans: [
-          'Calibre',
-          'Inter',
-          'San Francisco',
-          'SF Pro Text',
-          '-apple-system',
-          'system-ui',
-          'sans-serif',
-        ],
-        mono: ['SF Mono', 'Fira Code', 'Fira Mono', 'Roboto Mono', 'monospace'],
+        sans: ['var(--font-sans)', 'system-ui', 'sans-serif'],
+        display: ['var(--font-display)', 'Georgia', 'serif'],
       },
       fontSize: {
-        xxs: '12px',
-        xs: '13px',
-        sm: '14px',
-        md: '16px',
-        lg: '18px',
-        xl: '20px',
-        '2xl': '22px',
-        '3xl': '24px',
-        '4xl': '26px',
-        heading: '32px',
+        sm: [fluid(0.9375, 1), '1.5'],
+        base: [fluid(1.0625, 1.1875), '1.65'],
+        lg: [fluid(1.1875, 1.4375), '1.55'],
+        xl: [fluid(1.375, 1.75), '1.25'],
+        '2xl': [fluid(1.625, 2.25), '1.15'],
+        '3xl': [fluid(2.125, 3.5), '1.05'],
+        hero: [fluid(2.4, 4), '1'],
       },
       spacing: {
-        128: '32rem',
-        144: '36rem',
+        edge: fluid(0.5, 3), // white margin around the page
+        gutter: fluid(1, 3),
+        gap: fluid(1.5, 3),
+        card: fluid(1.5, 2.75),
+        section: fluid(4.5, 8.5),
       },
       borderRadius: {
-        DEFAULT: '4px',
-      },
-      transitionDuration: {
-        DEFAULT: '250ms',
-      },
-      transitionTimingFunction: {
-        DEFAULT: 'cubic-bezier(0.645, 0.045, 0.355, 1)',
-      },
-      screens: {
-        xs: '480px',
-        sm: '600px',
-        md: '768px',
-        lg: '900px',
-        xl: '1080px',
-        '2xl': '1200px',
-        '3xl': '1400px',
-      },
-      boxShadow: {
-        DEFAULT: '0 10px 30px -15px rgba(2,12,27,0.7)',
-        lg: '0 10px 30px -15px rgba(2,12,27,0.7)',
+        card: fluid(1.5, 2.5),
       },
     },
   },

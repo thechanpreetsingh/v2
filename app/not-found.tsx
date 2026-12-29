@@ -1,19 +1,21 @@
 import Link from 'next/link';
 
+export const metadata = { title: 'Page not found' };
+
 export default function NotFound() {
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center">
-      <h1 className="mb-4 text-9xl font-bold text-green">404</h1>
-      <h2 className="mb-8 text-4xl font-bold text-lightest-slate">Page Not Found</h2>
-      <p className="mb-8 text-lg text-slate">
-        The page you're looking for doesn't exist or has been moved.
-      </p>
-      <Link
-        href="/"
-        className="btn text-green border-green hover:bg-green/10"
-      >
-        Go Home
-      </Link>
-    </div>
+    <section className="grid min-h-[70svh] content-center rounded-b-card bg-cream pb-section pt-section text-center">
+      <div className="shell">
+        <h1 className="text-hero">
+          This page <span className="marker">isn’t here</span>
+        </h1>
+        <p className="mx-auto mb-9 mt-6 max-w-[30em] text-lg">
+          It may have moved, or the link might be wrong.
+        </p>
+        <Link href="/" className="btn btn-brand">
+          Go to the home page
+        </Link>
+      </div>
+    </section>
   );
 }

@@ -1,8 +1,8 @@
 // Jobs data - migrated from content/jobs
 export const jobsData = [
   {
-    company: 'Oncehub',
-    title: 'Software Developer Engineer - 2',
+    company: 'OnceHub',
+    title: 'Software Developer Engineer\u00a0-\u00a02',
     location: 'India',
     range: 'June 2019 - Present',
     url: 'https://www.oncehub.com/',
