@@ -1,6 +1,6 @@
 import { jobsData } from '@/lib/jobs-data';
 
-const rowTints = ['lg:hover:bg-mint-vivid', 'lg:hover:bg-sky-vivid', 'lg:hover:bg-coral'];
+const rowTints = ['hover:bg-mint-vivid', 'hover:bg-sky-vivid', 'hover:bg-coral'];
 
 export default function Jobs() {
   return (
@@ -13,7 +13,7 @@ export default function Jobs() {
           {jobsData.map((job, i) => (
             <li key={job.company} className="reveal border-t-2 border-ink/15 last:-mb-card">
               <div
-                className={`grid gap-x-gap gap-y-5 [--fill:white] py-card transition-colors duration-200 md:grid-cols-[1fr_1.35fr] lg:-mx-6 lg:rounded-card lg:px-6 lg:hover:text-ink ${rowTints[i % rowTints.length]}`}
+                className={`glow -mx-gutter grid gap-x-gap gap-y-5 rounded-card px-gutter py-card transition-colors duration-200 [--fill:white] hover:text-ink md:grid-cols-[1fr_1.35fr] lg:-mx-6 lg:px-6 ${rowTints[i % rowTints.length]}`}
               >
                 <div>
                   <h3 className="text-2xl">

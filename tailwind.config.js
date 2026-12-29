@@ -7,8 +7,6 @@ const fluid = (min, max) => {
 
 /** @type {import('tailwindcss').Config} */
 module.exports = {
-  // Touch screens have no hover, so a tap must not leave things coloured in.
-  future: { hoverOnlyWhenSupported: true },
   content: [
     './app/**/*.{js,ts,jsx,tsx,mdx}',
     './components/**/*.{js,ts,jsx,tsx,mdx}',
@@ -59,5 +57,17 @@ module.exports = {
       },
     },
   },
-  plugins: [],
+  plugins: [
+    // `hover:` is a mouse over it, a press, or `data-lit`, which TouchGlow sets on touch
+    // screens. Real :hover is for mice only, as a tap would leave things coloured in.
+    ({ addVariant }) => {
+      const mouse = '@media (hover: hover) and (pointer: fine)';
+      addVariant('hover', [`${mouse} { &:hover }`, '&:active', '&[data-lit]']);
+      addVariant('group-hover', [
+        `${mouse} { :merge(.group):hover & }`,
+        ':merge(.group):active &',
+        ':merge(.group)[data-lit] &',
+      ]);
+    },
+  ],
 };

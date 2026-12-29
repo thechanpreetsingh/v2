@@ -5,6 +5,7 @@ import { siteConfig } from '@/lib/config'
 import Script from 'next/script'
 import Nav from '@/components/Nav'
 import Footer from '@/components/Footer'
+import TouchGlow from '@/components/TouchGlow'
 import VersionSwitch from '@/components/VersionSwitch'
 import './globals.css'
 
@@ -87,6 +88,7 @@ export default function RootLayout({
         </main>
         <Footer />
         <VersionSwitch />
+        <TouchGlow />
 
         {/* Google Analytics - Only load in production */}
         {process.env.NODE_ENV === 'production' && (

@@ -100,7 +100,7 @@ export default function Nav() {
       }}
     >
       <div className="shell flex h-[4.75rem] items-center gap-3 xl:h-28">
-        <Link href="/" aria-label="Chanpreet Singh, home" className="mr-auto min-w-0 rounded-lg">
+        <Link href="/" aria-label="Chanpreet Singh, home" className="group mr-auto min-w-0 rounded-lg">
           <Signature className="relative -left-1.5 top-0.5 h-auto w-[clamp(13rem,64vw,17rem)] max-w-full xl:-left-2 xl:w-[21.5rem]" />
         </Link>
 

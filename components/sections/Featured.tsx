@@ -20,7 +20,7 @@ export default function Featured() {
           <li
             key={project.title}
             id={projectId(project.title)}
-            className={`tile reveal flex flex-col overflow-hidden rounded-card hover:text-ink ${tints[i % tints.length]} ${
+            className={`tile glow reveal flex flex-col overflow-hidden rounded-card hover:text-ink ${tints[i % tints.length]} ${
               i === 0 ? 'md:col-span-2 lg:grid lg:grid-cols-[1fr_1.35fr] lg:items-end' : ''
             }`}
           >

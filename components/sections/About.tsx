@@ -62,7 +62,7 @@ export default function About() {
             {skills.map((skill, i) => (
               <li
                 key={skill}
-                className={`rounded-full px-5 py-2.5 font-semibold leading-tight text-ink transition-colors duration-200 ${tints[i % tints.length]} ${hoverTints[i % tints.length]}`}
+                className={`glow rounded-full px-5 py-2.5 font-semibold leading-tight text-ink transition-colors duration-200 ${tints[i % tints.length]} ${hoverTints[i % tints.length]}`}
               >
                 {skill}
               </li>

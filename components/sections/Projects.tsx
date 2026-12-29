@@ -18,7 +18,7 @@ export default function Projects() {
             <li
               key={project.title}
               id={projectId(project.title)}
-              className={`tile reveal rounded-card bg-white p-card hover:text-ink ${hoverTints[i % hoverTints.length]}`}
+              className={`tile glow reveal rounded-card bg-white p-card hover:text-ink ${hoverTints[i % hoverTints.length]}`}
             >
               <h3 className="text-xl">{project.title}</h3>
               <p className="mb-2 mt-2">{project.description}</p>
